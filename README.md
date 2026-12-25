@@ -2,6 +2,29 @@
 
 **Record what you saw, and be able to prove you saw it.**
 
+## Install
+
+```sh
+cargo add tack-and-tell
+```
+
+or in Cargo.toml:
+
+```toml
+[dependencies]
+tack-and-tell = "0.1.1"
+```
+
+Latest release: **0.1.1** — [docs.rs](https://docs.rs/tack-and-tell) · [source](https://github.com/SuperInstance/tack-and-tell) · [CHANGELOG](CHANGELOG.md)
+
+## Version history
+
+| Version | Released | What changed |
+|---|---|---|
+| 0.1.1 | 2026-12-25 | Released 2026-12-25. |
+| 0.1.0 | 2026-12-25 | `Ledger` — an append-only, hash-linked record of observations `Ledger::append` / `Ledger::append_at` — record a tack, with or without an |
+
+
 A *tack* is a small observation pinned to a subject: "hull, reading, 12 knots".
 A *tell* is what a set of tacks adds up to: how many there were, and when they
 spanned.
