@@ -1,0 +1,25 @@
+[package]
+name = "tack-and-tell"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["Casey Digennaro"]
+license = "MIT"
+description = "An append-only, hash-linked ledger of observations (tacks) and the tells they add up to"
+repository = "https://github.com/SuperInstance/tack-and-tell"
+documentation = "https://docs.rs/tack-and-tell"
+homepage = "https://github.com/SuperInstance/tack-and-tell"
+readme = "README.md"
+keywords = ["ledger", "provenance", "audit", "evidence", "observations"]
+categories = ["data-structures", "science"]
+exclude = ["target/", ".git/", ".github/"]
+
+[dependencies]
+# Zero dependencies — pure Rust, no unsafe code.
+
+[dev-dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
