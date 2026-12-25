@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.2] - 2026-12-25
+
+### Documentation
+
+- README: the house shape - Why This Exists, Core Concepts, then Quick start.
+
 ## [0.1.1] - 2026-12-25
 
 ### Documentation

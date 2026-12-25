@@ -36,6 +36,23 @@ where.
 
 Zero dependencies. No `unsafe` code.
 
+## Why This Exists
+
+An observation that nobody can check is a claim. `tack-and-tell` keeps a
+record that proves itself: each tack hashes its own contents together with the
+hash of the tack before it, so the ledger is a chain, and `Ledger::verify`
+names the tack where the chain broke. The tells are what the tacks add up to —
+how many, and when they spanned.
+
+## Core Concepts
+
+- **`Ledger`** — the append-only record, and `verify()` to check it
+- **`Tack`** — one observation: subject, kind, body, time, and its hash
+- **`Tell`** — the count and the span of the tacks sharing a subject and kind
+- **`ChainError`** — where the chain broke, or which tack was tampered with
+- **`to_records` / `from_records`** — export a ledger and read it back
+- **`root`** — the hash of the last tack, the root of the chain
+
 ## Quick start
 
 ```rust
