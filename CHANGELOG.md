@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0]
+
+### Fixed
+
+- A record with a malformed link was accepted, and printing it could panic. It is now
+  `ParseError::BadHash`, which is new.
+- A time too large to be written back is now `ParseError::BadNumber`.
+
 ## [0.1.2] - 2026-12-25
 
 ### Documentation

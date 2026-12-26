@@ -12,16 +12,17 @@ or in Cargo.toml:
 
 ```toml
 [dependencies]
-tack-and-tell = "0.1.1"
+tack-and-tell = "0.2"
 ```
 
-Latest release: **0.1.1** — [docs.rs](https://docs.rs/tack-and-tell) · [source](https://github.com/SuperInstance/tack-and-tell) · [CHANGELOG](CHANGELOG.md)
+Latest release: **0.2.0** — [docs.rs](https://docs.rs/tack-and-tell) · [source](https://github.com/SuperInstance/tack-and-tell) · [CHANGELOG](CHANGELOG.md)
 
 ## Version history
 
 | Version | Released | What changed |
 |---|---|---|
-| 0.1.1 | 2026-12-25 | Released 2026-12-25. |
+| 0.2.0 | see crates.io | Malformed records are errors. |
+| 0.1.1 | 2026-12-25 | README only. |
 | 0.1.0 | 2026-12-25 | `Ledger` — an append-only, hash-linked record of observations `Ledger::append` / `Ledger::append_at` — record a tack, with or without an |
 
 

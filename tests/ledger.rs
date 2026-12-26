@@ -94,3 +94,39 @@ fn text_export_is_one_line_per_tack() {
     ledger.append_at(at(2), "rudder", "reading", "hard to port");
     assert_eq!(ledger.to_text().lines().count(), 2);
 }
+
+#[test]
+fn a_malformed_record_is_an_error_and_never_a_panic() {
+    let mut ledger = Ledger::new();
+    ledger.append_at(at(1), "hull", "reading", "12 knots");
+    let good = ledger.to_records();
+    let fields: Vec<&str> = good.trim_end().split('\t').collect();
+    let bad = [
+        (6, "a"),
+        (6, ""),
+        (6, "\u{e9}\u{e9}\u{e9}\u{e9}\u{e9}"),
+        (5, "x"),
+        (1, "99999999999999999999999"),
+        (1, "-99999999999999999999999"),
+    ];
+    for (place, value) in bad {
+        let mut f = fields.clone();
+        f[place] = value;
+        let read = Ledger::from_records(&f.join("\t"));
+        assert!(read.is_err(), "{place} {value}");
+    }
+    // Cut or changed anywhere, it never panics, and never verifies as something else.
+    for i in 0..good.len() {
+        let mut bytes = good.clone().into_bytes();
+        bytes[i] ^= 1;
+        for text in [good.get(..i), std::str::from_utf8(&bytes).ok()]
+            .into_iter()
+            .flatten()
+        {
+            if let Ok(l) = Ledger::from_records(text) {
+                let _ = l.to_text();
+                assert!(l.verify().is_err() || l == ledger || l.to_records().is_empty());
+            }
+        }
+    }
+}
