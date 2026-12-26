@@ -43,6 +43,8 @@ pub enum ParseError {
     BadNumber,
     /// An escape sequence was not one this crate writes.
     BadEscape,
+    /// A link was not 64 lowercase hex digits.
+    BadHash,
 }
 
 impl fmt::Display for ParseError {
@@ -51,6 +53,7 @@ impl fmt::Display for ParseError {
             ParseError::FieldCount(n) => write!(f, "record has {n} fields, expected 7"),
             ParseError::BadNumber => write!(f, "record has a malformed number"),
             ParseError::BadEscape => write!(f, "record has a malformed escape"),
+            ParseError::BadHash => write!(f, "record has a malformed hash"),
         }
     }
 }
@@ -206,9 +209,16 @@ impl Tack {
         }
         let seq: u64 = fields[0].parse().map_err(|_| ParseError::BadNumber)?;
         let at_nanos: i128 = fields[1].parse().map_err(|_| ParseError::BadNumber)?;
+        // Beyond this, a time cannot be written back as it was.
+        if at_nanos.unsigned_abs() > u128::from(u64::MAX) {
+            return Err(ParseError::BadNumber);
+        }
         let subject = unescape(fields[2])?;
         let kind = unescape(fields[3])?;
         let body = unescape(fields[4])?;
+        if !fields[5..].iter().all(|h| is_hash(h)) {
+            return Err(ParseError::BadHash);
+        }
         Ok(Self {
             id: TackId::new(seq),
             seq,
@@ -221,6 +231,10 @@ impl Tack {
             hash: fields[6].to_string(),
         })
     }
+}
+
+fn is_hash(text: &str) -> bool {
+    text.len() == 64 && text.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 
 /// Nanoseconds since the Unix epoch, negative before it.
